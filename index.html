@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller de Listas - Restaurante BPMN</title>
+    <style>
+        /* Estilos para simular las Calles (Swimlanes) del Diagrama */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 { color: #2c3e50; margin-bottom: 30px; }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            max-width: 1100px;
+            justify-content: center;
+        }
+
+        .lane {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 300px;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            border-top: 5px solid #5a2d82;
+        }
+
+        .lane h2 {
+            text-align: center;
+            background: #5a2d82;
+            color: white;
+            margin: 0;
+            padding: 15px;
+            font-size: 1.2rem;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .content {
+            padding: 15px;
+            flex-grow: 1;
+        }
+
+        /* Botones del Menú */
+        .menu-btn {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #ecf0f1;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .menu-btn:hover {
+            background: #3498db;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        /* Botón de Acción Principal */
+        .action-btn {
+            width: 100%;
+            padding: 15px;
+            background: #e67e22;
+            color: white;
+            border: none;
+            border-radius: 0 0 10px 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .action-btn:hover { background: #d35400; }
+
+        .pay-btn { background: #27ae60; }
+        .pay-btn:hover { background: #219150; }
+
+        /* Estilo de las listas */
+        ul { list-style: none; padding: 0; }
+        li {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+
+        .boleta {
+            background: #fff9c4;
+            padding: 10px;
+            border: 1px dashed #fbc02d;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Comidas rapidas UCC</h1>
+
+    <div class="container">
+        
+        <div class="lane">
+            <h2>Menú</h2>
+            <div class="content">
+                <p><small>Haz clic para pedir (va a Cocina):</small></p>
+                <div id="menu-disponible">
+                    </div>
+            </div>
+            <button class="action-btn" onclick="enviarACaja()">ENVIAR A CAJA ➔</button>
+        </div>
+
+        <div class="lane" style="border-top-color: #e67e22;">
+            <h2>Cocina</h2>
+            <div class="content">
+                <ul id="lista-cocina">
+                    <li><i>Esperando pedidos...</i></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="lane" style="border-top-color: #27ae60;">
+            <h2>Caja</h2>
+            <div class="content">
+                <div id="boleta-detalle" class="boleta">
+                    <p>No hay cuenta pendiente.</p>
+                </div>
+            </div>
+            <button class="action-btn pay-btn" onclick="pagar()">PAGAR Y FINALIZAR</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
